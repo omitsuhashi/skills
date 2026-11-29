@@ -23,6 +23,15 @@ Issue の新規作成・要件見直しでは、内容や粒度を整理する�
 - Project 登録: `gh project item-add 8 --owner <verified-owner> --url <issue-url>`
 - コメントやクローズは、その操作がユーザーに承認されている場合に行う。
 
+### Issue 間の関係
+
+- 親子関係と着手順は、GitHub のサブ Issue とブロッカーで記録する。サブ Issue を作成した場合も Project #8 に登録する。
+- サブ Issue の登録: `gh api --method POST "repos/omitsuhashi/skills/issues/$PARENT_NUMBER/sub_issues" -F sub_issue_id="$CHILD_ID"`
+- ブロッカーの登録: `gh api --method POST "repos/omitsuhashi/skills/issues/$CHILD_NUMBER/dependencies/blocked_by" -F issue_id="$BLOCKER_ID"`
+- 上のコマンドで使う `CHILD_ID` と `BLOCKER_ID` は、各 Issue の番号を使って `gh api "repos/omitsuhashi/skills/issues/$ISSUE_NUMBER" --jq .id` で取得する。
+- 着手前に `gh api --paginate "repos/omitsuhashi/skills/issues/$CHILD_NUMBER/dependencies/blocked_by" --jq '.[] | select(.state == "open") | .number'` で未解決のブロッカーを確認する。
+- GitHub の機能が利用できない場合は、子 Issue の本文冒頭に `Part of #<親Issue番号>` または `Blocked by: #<ブロッカー番号>` を記載する。ブロッカーはすべての参照先がクローズ済みになった時点で解消とする。
+
 ## Pull requests as a triage surface
 
 PRs as a request surface: no.
