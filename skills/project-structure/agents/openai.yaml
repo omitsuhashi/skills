@@ -1,4 +1,4 @@
 interface:
   display_name: "Project Structure"
-  short_description: "業務境界・配置・依存方向を整理し、初回に構成規約と作業指示を整える"
-  default_prompt: "$project-structure を使い、現行の構成を確認し、以後リポジトリ内の規約だけで変更できるようにブートストラップしてください。"
+  short_description: "業務の責務から新規設計・再設計を行い、構成規約と作業指示を整える"
+  default_prompt: "$project-structure を使い、依頼範囲に合わせて業務の責務・配置・依存方向を整理し、構成の判断理由と検証方法を示してください。"
