@@ -7,7 +7,7 @@ AIエージェント向けの、設計・開発・運用で使うスキル集で
 | やりたいこと | スキル |
 | --- | --- |
 | 利用者の目的から、振る舞い・業務ルール・外部接続を設計する | [usecase-design](skills/usecase-design/SKILL.md) |
-| 業務境界・配置・依存方向を決め、初回に構成規約と作業指示を整える | [project-structure](skills/project-structure/SKILL.md) |
+| 業務境界・配置・依存方向を設計・再設計する、または現行の構成を規約と作業指示に残す | [project-structure](skills/project-structure/SKILL.md) |
 | 設計資料の正本・読み順と実装の対応を整え、レイヤーの README から辿れるようにする | [clean-architecture-docs](skills/clean-architecture-docs/SKILL.md) |
 | 読み手に求める行動から、資料の目的・中心の問い・構成を決める | [design-document-purpose](skills/design-document-purpose/SKILL.md) |
 
