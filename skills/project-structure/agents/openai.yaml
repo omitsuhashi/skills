@@ -1,4 +1,4 @@
 interface:
   display_name: "Project Structure"
-  short_description: "機能単位の構成を設計・適用し、採用した境界と配置の一貫性を保つ"
-  default_prompt: "$project-structure を使い、このプロジェクトの構成を設計・適用してください。"
+  short_description: "業務境界・配置・依存方向を整理し、初回に構成規約と作業指示を整える"
+  default_prompt: "$project-structure を使い、現行の構成を確認し、以後リポジトリ内の規約だけで変更できるようにブートストラップしてください。"
