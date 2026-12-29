@@ -16,6 +16,7 @@ AIエージェント向けの、設計・開発・運用で使うスキル集で
 | やりたいこと | スキル |
 | --- | --- |
 | 解くべき問いを選ぶ、または実装 Issue の内容・粒度・依存を整える | [frame-issues](skills/frame-issues/SKILL.md) |
+| 1本の PR で完了する Issue に分け、マージ前後の対応を照合する | [one-issue-one-pr](skills/one-issue-one-pr/SKILL.md) |
 | エージェントへの依頼・引き継ぎで検証と操作範囲を揃え、観測した失敗から運用を改善する | [agent-workflow](skills/agent-workflow/SKILL.md) |
 | Markdown Wiki を作る、出典を取り込む、知識を探す、整合性を点検する | [llm-wiki](skills/llm-wiki/SKILL.md) |
 
