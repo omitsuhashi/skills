@@ -54,42 +54,9 @@ pnpm exec biome init
 
 `.gitignore` に `node_modules/`、生成する `dist/`、`coverage/`、`.vitest/` を必要に応じて追加する。Biome の生成設定を基に、Git を使う場合は `vcs.enabled` と `vcs.useIgnoreFile` を有効にし、`.gitignore` を尊重させる。好みだけの大量のルールは追加しない。
 
-scripts は導入したツールに合わせて統合する。次は完成形の一例であり、依存関係や既存 scripts を置き換えるための全 manifest ではない。
-
-```json
-{
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "check": "biome check .",
-    "fix": "biome check --write .",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run"
-  }
-}
-```
+既存の scripts を保ち、導入した検査・修正・型検査・テストの入口を統合する。新規に scripts や Node 直接実行用の tsconfig を書く場合は [設定例](references/setup-examples.md) の該当箇所を参照する。
 
 ### 型チェックと実行環境
-
-Node.js で TypeScript を直接実行する場合の最小例:
-
-```json
-{
-  "compilerOptions": {
-    "target": "ESNext",
-    "lib": ["ESNext"],
-    "module": "NodeNext",
-    "types": ["node"],
-    "strict": true,
-    "noUncheckedIndexedAccess": true,
-    "noEmit": true,
-    "rewriteRelativeImportExtensions": true,
-    "erasableSyntaxOnly": true,
-    "verbatimModuleSyntax": true
-  },
-  "include": ["src", "tests"]
-}
-```
 
 対象パスは実際の構成に合わせる。テストも型チェック対象に含め、Vitest の API は `vitest` から明示的に import する。空のソース構成に対する型チェックを成功扱いしない。
 
@@ -99,26 +66,7 @@ Node.js の直接実行には対応する版が必要で、型を消すだけで
 
 Lefthook を追加する前に `git config --get core.hooksPath` と `git rev-parse --git-path hooks` で実際の hook 経路と既存 hook を確認する。既存の pre-commit / Husky 等がある場合はその仕組みを使う。衝突する hook を上書きせず、影響しないセットアップを続ける。
 
-新規に Lefthook を使う場合は、postinstall による自動 hook 書込みを無効に記録し、設定後に明示的に導入する。次のコマンドは `pnpm-workspace.yaml` の `allowBuilds` に `lefthook: false` を保存するため、そのファイルも Git 管理する。
-
-```bash
-pnpm add --save-dev --save-exact --allow-build='!lefthook' lefthook@latest
-```
-
-最小 `lefthook.yml`:
-
-```yaml
-pre-commit:
-  commands:
-    biome:
-      run: pnpm exec biome check --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
-```
-
-```bash
-pnpm exec lefthook install
-```
-
-標準構成は検査だけを行う。修正は `pnpm run fix` で実施し、差分を確認して再度 stage する。自動再ステージは依頼された場合にだけ検討する。pnpm で依存を追加しただけでは hook の有効化は保証されないため、導入後や clone 後に実際の hook を確認する。
+新規に Lefthook を導入するときだけ [導入手順](references/setup-examples.md#lefthook) を読み、自動書き込みを無効にしてから設定・インストールする。標準では検査のみ。再ステージは明示された場合に限る。
 
 ## 検証と完了
 
