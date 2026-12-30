@@ -36,3 +36,5 @@ AIエージェント向けの、設計・開発・運用で使うスキル集で
 | Tailwind Plus Elements を HTML や React に組み込む、またはコンポーネントの仕様を調べる | [tailwindplus-elements](skills/tailwindplus-elements/SKILL.md) |
 
 スキルの追加・変更は [スキルの作成規約](skills/AGENTS.md) を参照してください。このリポジトリでの作業手順は [AGENTS.md](AGENTS.md) にあります。
+
+効果を確かめる場合は [比較評価の手順](docs/evaluation.md) を参照してください。
