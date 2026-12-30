@@ -48,10 +48,9 @@ uv add --dev mypy
 uv add --dev poethepoet
 ```
 
-4. 環境を同期する。Git hook を導入する場合は、下記の `.pre-commit-config.yaml` を用意し、既存 hook と `git config --get core.hooksPath` を確認してからインストールする
+4. `uv sync` で同期する。設定を新規に書くときだけ [設定例](references/examples.md) を参照する。Git hook を導入する場合は `.pre-commit-config.yaml` を用意し、既存 hook と `git config --get core.hooksPath` を確認してから次を実行する。
 
 ```bash
-uv sync
 uv run pre-commit install --install-hooks
 ```
 
@@ -64,55 +63,6 @@ uv run pre-commit install --install-hooks
 Ruff を pre-commit に設定した場合は `uv run pre-commit run --all-files --show-diff-on-failure` で確認する。hook を使わない場合は `uv run ruff check .` と `uv run ruff format --check .` を使う。同じ検証を両方の経路で繰り返す必要はない。
 
 テストがあれば `uv run pytest`、型チェックを導入した場合は対象に対して `uv run mypy` を実行する。テスト未作成は未検証として伝え、空のテスト実行を成功扱いしない。必要な検証が通れば完了とし、新たな失敗や変更がない限り検証範囲を広げない。
-
-## 具体例
-
-### 最小 `pyproject.toml` のイメージ
-
-`uv add --dev ...` を使えば自動で更新されますが、完成形のイメージは次です。
-
-```toml
-[project]
-name = "example"
-version = "0.1.0"
-
-[dependency-groups]
-dev = [
-  "ruff",
-  "pytest",
-  "pre-commit",
-  # "mypy",
-  # "poethepoet",
-]
-
-[tool.ruff]
-line-length = 100
-
-[tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B"]
-```
-
-`requires-python` も必須ではありません。公開パッケージにする、対応バージョンを明示したい、といった要件があるときだけ追加します。
-
-### 最小 `.pre-commit-config.yaml`
-
-コミットを遅くしすぎないため、最初は `ruff` だけを hook に載せます。
-
-標準の `pre-commit` 挙動でよい場合、つまり自動修正が入ったら commit を止めて人間が確認し、再度 `git add` する運用なら次を使います。
-
-```yaml
-repos:
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: vX.Y.Z
-    hooks:
-      - id: ruff-check
-        args: [--fix]
-        types_or: [python, pyi]
-      - id: ruff-format
-        types_or: [python, pyi]
-```
-
-`rev` は固定値ではなく、その時点の最新安定版へ更新してください。導入後も `pre-commit autoupdate` で追従します。
 
 ## References
 
